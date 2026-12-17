@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EcoScoot — подборка популярных электросамокатов и электроскутеров с актуальными ценами в РФ.">
+  <title>EcoScoot — электросамокаты и электроскутеры</title>
+
+  <style>
+    :root {
+      --green-900: #0b3d2e;
+      --green-700: #128f4c;
+      --green-600: #16a34a;
+      --lime: #a3e635;
+      --lime-light: #bef264;
+      --dark: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 .6em; }
+    p { margin: 0 0 1em; }
+
+    .container {
+      width: min(1100px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    .section { padding: 4.5rem 0; }
+
+    .section--alt {
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section__head {
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .section__title { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+    .section__subtitle { color: var(--muted); margin: 0; }
+
+    #hero,
+    #benefits,
+    #catalog,
+    #quiz-section { scroll-margin-top: 80px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .85rem 1.6rem;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn--primary { background: var(--lime); color: var(--green-900); }
+    .btn--primary:hover { background: var(--lime-light); }
+
+    .btn--ghost {
+      background: transparent;
+      color: #f0fdf4;
+      border-color: rgba(255, 255, 255, .55);
+    }
+    .btn--ghost:hover {
+      background: rgba(255, 255, 255, .12);
+      border-color: #ffffff;
+    }
+
+    .btn--dark { background: var(--green-600); color: #ffffff; }
+    .btn--dark:hover { background: var(--green-700); }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--dark);
+      border-color: #cbd5e1;
+    }
+    .btn--outline:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 3px;
+    }
+
+    /* ШАПКА */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .8rem 0;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -.02em;
+      color: var(--green-900);
+      text-decoration: none;
+    }
+
+    .logo__mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-600), var(--lime));
+      font-size: 1.05rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      font-size: .95rem;
+    }
+
+    .nav a {
+      padding: .45rem .8rem;
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    .nav a:hover {
+      background: #f0fdf4;
+      color: var(--green-700);
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--dark);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+
+    .nav-toggle:hover {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 5rem 0 4.5rem;
+      color: #f0fdf4;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(163, 230, 53, .45), transparent 55%),
+        radial-gradient(circle at 10% 90%, rgba(34, 197, 94, .55), transparent 50%),
+        linear-gradient(135deg, #0b3d2e 0%, #128f4c 55%, #16a34a 100%);
+    }
+
+    .hero__decor {
+      position: absolute;
+      right: -1rem;
+      bottom: -3rem;
+      font-size: clamp(9rem, 22vw, 18rem);
+      line-height: 1;
+      opacity: .12;
+      transform: rotate(-12deg);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero__grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .35rem .9rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .1);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .hero__title {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      letter-spacing: -.02em;
+    }
+
+    .hero__title em {
+      font-style: normal;
+      color: var(--lime);
+    }
+
+    .hero__text {
+      max-width: 46ch;
+      color: rgba(240, 253, 244, .9);
+      font-size: 1.05rem;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin: 1.8rem 0 2.2rem;
+    }
+
+    .hero__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero__stats strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--lime);
+    }
+
+    .hero__stats span {
+      font-size: .85rem;
+      color: rgba(240, 253, 244, .8);
+    }
+
+    .hero__card {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .55), transparent 60%),
+        linear-gradient(160deg, rgba(163, 230, 53, .9), rgba(22, 163, 74, .85));
+      box-shadow: inset 0 0 0 10px rgba(255, 255, 255, .12), var(--shadow);
+      font-size: clamp(5rem, 14vw, 8rem);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero__card { animation: none; }
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+
+    /* ПРЕИМУЩЕСТВА */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature {
+      padding: 1.6rem 1.5rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-4px);
+      border-color: #bbf7d0;
+      box-shadow: var(--shadow);
+    }
+
+    .feature__icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #dcfce7, #a7f3d0);
+      font-size: 1.5rem;
+    }
+
+    .feature h3 { font-size: 1.05rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    /* КАТАЛОГ */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .card__media {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 210px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    /* Для фото с реальным/тёмным фоном */
+    .card__media--cover {
+      background: #f1f5f9;
+    }
+
+    .card__media--cover img {
+      object-fit: cover;
+      mix-blend-mode: normal;
+    }
+
+    /* Для Yadea G5: обрезаем чёрные полосы по бокам самого файла */
+    .card__media--yadea {
+      background: #ffffff;
+    }
+
+    .card__media--yadea img {
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transform: scale(1.35);
+    }
+
+    .card__tag {
+      position: absolute;
+      top: .8rem;
+      left: .8rem;
+      padding: .25rem .7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .92);
+      color: var(--green-900);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .card__body {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      padding: 1.4rem 1.4rem 1.5rem;
+    }
+
+    .card__title { font-size: 1.15rem; margin-bottom: .3rem; }
+    .card__desc { color: var(--muted); font-size: .92rem; margin-bottom: 1.1rem; }
+
+    .specs {
+      margin: 0 0 1.3rem;
+      padding: 0;
+      list-style: none;
+      font-size: .88rem;
+    }
+
+    .specs li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .42rem 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .specs li:last-child { border-bottom: 0; }
+    .specs span { color: var(--muted); }
+    .specs strong { font-variant-numeric: tabular-nums; text-align: right; }
+
+    .card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: auto;
+      padding-top: .3rem;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-900);
+      white-space: nowrap;
+    }
+
+    /* ТЕСТ */
+    .quiz {
+      max-width: 720px;
+      margin-inline: auto;
+      padding: 2rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .q {
+      margin: 0 0 1.6rem;
+      padding: 0;
+      border: 0;
+    }
+
+    .q legend {
+      padding: 0;
+      margin-bottom: .7rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .q label {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      margin-bottom: .5rem;
+      padding: .7rem .9rem;
+      background: #fbfdff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+    }
+
+    .q label:hover {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .q label:has(input:checked) {
+      border-color: var(--green-600);
+      background: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, .12);
+    }
+
+    .q input[type="radio"] {
+      flex: 0 0 auto;
+      margin-top: .3rem;
+      accent-color: var(--green-600);
+    }
+
+    .quiz__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-top: .5rem;
+    }
+
+    .quiz__hint {
+      margin: 1rem 0 0;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .result {
+      margin-top: 0;
+      padding: 0;
+      border-left: 0;
+      background: none;
+      border-radius: var(--radius);
+    }
+
+    .result:not(:empty) {
+      margin-top: 1.8rem;
+      padding: 1.5rem;
+      border-left: 6px solid var(--green-600);
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    }
+
+    .result h3 { margin-bottom: .5rem; font-size: 1.2rem; }
+    .result p { margin-bottom: .6rem; font-size: .95rem; }
+    .result p:last-child { margin-bottom: 0; }
+
+    .result__price {
+      font-weight: 800;
+      color: var(--green-900);
+      font-size: 1.05rem;
+    }
+
+    /* ПОДВАЛ */
+    .footer {
+      padding: 3rem 0 2rem;
+      background: var(--green-900);
+      color: #d1fae5;
+      font-size: .9rem;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer .logo { color: #f0fdf4; }
+
+    .footer__text {
+      max-width: 42ch;
+      color: rgba(209, 250, 229, .8);
+    }
+
+    .footer__list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer__list li { margin-bottom: .45rem; }
+
+    .footer__list a {
+      color: #d1fae5;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .footer__list a:hover { border-bottom-color: var(--lime); }
+
+    /* АДАПТИВНОСТЬ */
+    @media (max-width: 860px) {
+      .hero { padding: 3.5rem 0 3rem; }
+
+      .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero__card {
+        max-width: 260px;
+        margin-inline: auto;
+        order: -1;
+      }
+
+      .footer__grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 3rem 0; }
+
+      .nav-toggle { display: inline-flex; }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        margin: 0;
+        padding: .5rem 1rem 1rem;
+        background: #ffffff;
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      .nav.is-open { display: flex; }
+
+      .nav a {
+        padding: .8rem 1rem;
+        border-radius: 10px;
+        color: var(--dark);
+      }
+
+      .quiz { padding: 1.4rem; }
+      .hero__stats { gap: 1.2rem; }
+      .hero__stats strong { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="logo" href="#hero">
+        <span class="logo__mark" aria-hidden="true">🛴</span>
+        EcoScoot
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="siteNav">
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <nav class="nav" id="siteNav" aria-label="Основная навигация">
+        <a href="#benefits">Преимущества</a>
+        <a href="#catalog">Модели</a>
+        <a href="#quiz-section">Подбор</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="hero">
+      <span class="hero__decor" aria-hidden="true">🛴</span>
+
+      <div class="container hero__grid">
+        <div>
+          <span class="badge">⚡ Популярные модели 2026</span>
+
+          <h1 class="hero__title">
+            Электросамокаты и электроскутеры <em>с актуальными ценами</em>
+          </h1>
+
+          <p class="hero__text">
+            Мы собрали 15 моделей, которые реально покупают в России: от лёгких
+            городских самокатов до курьерских электроскутеров. Сравнивай
+            характеристики и выбирай под свой бюджет.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#catalog">Смотреть модели</a>
+            <a class="btn btn--ghost" href="#quiz-section">Пройти мини-тест</a>
+          </div>
+
+          <ul class="hero__stats">
+            <li>
+              <strong>15</strong>
+              <span>моделей в подборке</span>
+            </li>
+            <li>
+              <strong>до 120 км</strong>
+              <span>запас хода</span>
+            </li>
+            <li>
+              <strong>от 41 462 ₽</strong>
+              <span>цена</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__card" aria-hidden="true">🛴</div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Почему скутер, а не автобус?</h2>
+          <p class="section__subtitle">
+            Шесть причин, из-за которых всё больше людей выбирают электротранспорт.
+          </p>
+        </div>
+
+        <ul class="features">
+          <li class="feature">
+            <div class="feature__icon" aria-hidden="true">⚡</div>
+            <h3>Скорость до 60 км/ч</h3>
+            <p>Электроскутеры Liming U2, Wenbox U2 и Ninebot N1 95 разгоняются до 60–65 км/ч — это уровень городского потока.</p>
+          </li>
+
+          <li class="feature">
+            <div class="feature__icon" aria-hidden="true">🔋</div>
+            <h3>Запас хода до 120 км</h3>
+            <p>Liming U2 PRO 45AH с батареей 60V 45Ah проезжает до 120 км на одном заряде — хватит на несколько курьерских смен.</p>
+          </li>
+
+          <li class="feature">
+            <div class="feature__icon" aria-hidden="true">🛠️</div>
+            <h3>Не все складываются — и это нормально</h3>
+            <p>Электроскутеры Liming U2 и Ninebot N1 95 имеют жёсткую раму. Зато они устойчивее на скорости и комфортнее для длинных маршрутов.</p>
+          </li>
+
+          <li class="feature">
+            <div class="feature__icon" aria-hidden="true">💰</div>
+            <h3>Цена от 41 462 ₽</h3>
+            <p>Самый доступный самокат в подборке — Xiaomi Electric Scooter 6 Lite за 41 462 ₽. Дешевле, чем кажется.</p>
+          </li>
+
+          <li class="feature">
+            <div class="feature__icon" aria-hidden="true">🚦</div>
+            <h3>Без пробок и расписания</h3>
+            <p>Ты выезжаешь когда хочешь и едешь по своему маршруту. Никаких пересадок, ожидания и давки.</p>
+          </li>
+
+          <li class="feature">
+            <div class="feature__icon" aria-hidden="true">🅿️</div>
+            <h3>Парковка проще, чем кажется</h3>
+            <p>Самокат занимает меньше места, чем велосипед. Скутер можно оставить у входа, а самокат — занести в офис или квартиру.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="catalog">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Каталог моделей</h2>
+          <p class="section__subtitle">
+            15 популярных электроскутеров и электросамокатов с ценами на декабрь 2026.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <!-- ЭЛЕКТРОСКУТЕРЫ (8 шт.) -->
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Курьерский</span>
+              <img src="Kugoo U5.jpeg" alt="Kugoo U5" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Kugoo U5</h3>
+              <p class="card__desc">Электроскутер с запасом хода 118 км и скоростью 55 км/ч.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>1500 Вт</strong></li>
+                <li><span>Запас хода</span><strong>118 км</strong></li>
+                <li><span>Скорость</span><strong>55 км/ч</strong></li>
+                <li><span>Цена</span><strong>88 900 ₽</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">88 900 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="pro">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--yadea">
+              <span class="card__tag">Городской</span>
+              <img src="Yadea G5.jpg" alt="Yadea G5" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Yadea G5</h3>
+              <p class="card__desc">Электроскутер с мощностью 2300 Вт, скоростью 55 км/ч и запасом хода 80 км.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>2300 Вт</strong></li>
+                <li><span>Запас хода</span><strong>80 км</strong></li>
+                <li><span>Скорость</span><strong>55 км/ч</strong></li>
+                <li><span>Цена</span><strong>64 790 ₽</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">64 790 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="pro">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--cover">
+              <span class="card__tag">Дальнобойный</span>
+              <img src="Kugoo EC 03.jpg" alt="Kugoo EC 03" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Kugoo EC 03</h3>
+              <p class="card__desc">Электроскутер с запасом хода 80 км и доступной ценой.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>1000 Вт</strong></li>
+                <li><span>Запас хода</span><strong>80 км</strong></li>
+                <li><span>Скорость</span><strong>50 км/ч</strong></li>
+                <li><span>Цена</span><strong>50 900 ₽</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">50 900 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="city">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Компактный</span>
+              <img src="Kugoo C2 PRO.png" alt="Kugoo C2 PRO" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Kugoo C2 PRO</h3>
+              <p class="card__desc">Лёгкий электроскутер для города с запасом хода 60 км.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>1000 Вт</strong></li>
+                <li><span>Запас хода</span><strong>60 км</strong></li>
+                <li><span>Скорость</span><strong>50 км/ч</strong></li>
+                <li><span>Цена</span><strong>59 900 ₽</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">59 900 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="city">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Курьерский</span>
+              <img src="Liming U2 35AH.jpeg" alt="Liming U2 35AH" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Liming U2 35AH</h3>
+              <p class="card__desc">Классика курьерского электроскутера: 60 км/ч и нагрузка до 200 кг.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>1500 Вт</strong></li>
+                <li><span>Запас хода</span><strong>~70–80 км</strong></li>
+                <li><span>Скорость</span><strong>60 км/ч</strong></li>
+                <li><span>АКБ</span><strong>60V 35Ah</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">77 000 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="pro">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Дальнобойный</span>
+              <img src="Wenbox U2 45AH.jpeg" alt="Wenbox U2 45AH" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Wenbox U2 45AH</h3>
+              <p class="card__desc">Батарея 45Ah, запас хода до 100 км и гидравлические тормоза.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>1200–1500 Вт</strong></li>
+                <li><span>Запас хода</span><strong>до 100 км</strong></li>
+                <li><span>Скорость</span><strong>60 км/ч</strong></li>
+                <li><span>АКБ</span><strong>60V 45Ah</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">89 990 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="pro">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Максимальный запас</span>
+              <img src="Liming U2 PRO 45AH.jpg" alt="Liming U2 PRO 45AH" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Liming U2 PRO 45AH</h3>
+              <p class="card__desc">До 120 км на одном заряде, 16″ колёса и нагрузка 200 кг.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>1500 Вт</strong></li>
+                <li><span>Запас хода</span><strong>до 120 км</strong></li>
+                <li><span>Скорость</span><strong>60 км/ч</strong></li>
+                <li><span>Колёса</span><strong>16″</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">97 990 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="pro">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Премиум</span>
+              <img src="Ninebot N1 95.jpeg" alt="Ninebot N1 95" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Ninebot N1 95</h3>
+              <p class="card__desc">Флагманский электроскутер: 2000 Вт, ABS, TCS и GPS.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>2000 Вт (пик 2900)</strong></li>
+                <li><span>Запас хода</span><strong>70 км (рабочий)</strong></li>
+                <li><span>Скорость</span><strong>60 км/ч</strong></li>
+                <li><span>АКБ</span><strong>72V 24Ah</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">159 000 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="pro">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ЭЛЕКТРОСАМОКАТЫ (7 шт.) -->
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Бюджетный</span>
+              <img src="xiaomi scooter 6 lite.jpeg" alt="Xiaomi Electric Scooter 6 Lite" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Xiaomi Electric Scooter 6 Lite</h3>
+              <p class="card__desc">Лёгкий и доступный самокат для коротких городских поездок.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>500 Вт</strong></li>
+                <li><span>Запас хода</span><strong>25 км</strong></li>
+                <li><span>Скорость</span><strong>25 км/ч</strong></li>
+                <li><span>Колёса</span><strong>10″</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">41 462 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="lite">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Хит</span>
+              <img src="Kugoo Max Speed PRO.jpeg" alt="Kugoo Max Speed PRO" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Kugoo Max Speed PRO</h3>
+              <p class="card__desc">Усовершенствованная версия популярной модели с запасом хода 40 км.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>600 Вт</strong></li>
+                <li><span>Запас хода</span><strong>40 км</strong></li>
+                <li><span>Скорость</span><strong>45 км/ч</strong></li>
+                <li><span>Вес</span><strong>27 кг</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">44 990 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="city">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--cover">
+              <span class="card__tag">Средний класс</span>
+              <img src="Xiaomi Electric Scooter 6.webp" alt="Xiaomi Electric Scooter 6" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Xiaomi Electric Scooter 6</h3>
+              <p class="card__desc">Баланс цены и характеристик: 12-дюймовые колёса и двойная подвеска.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>800 Вт</strong></li>
+                <li><span>Запас хода</span><strong>45 км</strong></li>
+                <li><span>Скорость</span><strong>25 км/ч</strong></li>
+                <li><span>Колёса</span><strong>12″</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">50 102 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="city">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--cover">
+              <span class="card__tag">Городской</span>
+              <img src="Xiaomi Electric Scooter 5.jpeg" alt="Xiaomi Electric Scooter 5" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Xiaomi Electric Scooter 5</h3>
+              <p class="card__desc">Запас хода 60 км, Bluetooth и поворотники — для ежедневных поездок.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>350 Вт</strong></li>
+                <li><span>Запас хода</span><strong>60 км</strong></li>
+                <li><span>Скорость</span><strong>25 км/ч</strong></li>
+                <li><span>Вес</span><strong>19,7 кг</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">54 990 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="city">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Полный привод</span>
+              <img src="Kugoo M4 Pro Max.jpeg" alt="Kugoo M4 Pro Max" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Kugoo M4 Pro Max</h3>
+              <p class="card__desc">Полноприводный самокат с сиденьем, до 60 км/ч и запасом хода 50 км.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>2×800 Вт</strong></li>
+                <li><span>Запас хода</span><strong>50 км</strong></li>
+                <li><span>Скорость</span><strong>60 км/ч</strong></li>
+                <li><span>Вес</span><strong>30 кг</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">59 990 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="city">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--cover">
+              <span class="card__tag">Максимальный запас</span>
+              <img src="Xiaomi Electric Scooter 6 pro.jpeg" alt="Xiaomi Electric Scooter 6 Pro" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Xiaomi Electric Scooter 6 Pro</h3>
+              <p class="card__desc">Флагман линейки: 75 км запаса хода, 12″ колёса и полная подвеска.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>1000 Вт</strong></li>
+                <li><span>Запас хода</span><strong>75 км</strong></li>
+                <li><span>Скорость</span><strong>25 км/ч</strong></li>
+                <li><span>Колёса</span><strong>12″</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">60 526 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="pro">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <span class="card__tag">Дальние маршруты</span>
+              <img src="Kugoo G2 MAX .jpeg" alt="Kugoo G2 MAX" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Kugoo G2 MAX</h3>
+              <p class="card__desc">Запас хода до 80 км, 10″ колёса и двойная подвеска.</p>
+              <ul class="specs">
+                <li><span>Мощность</span><strong>800–1000 Вт</strong></li>
+                <li><span>Запас хода</span><strong>до 80 км</strong></li>
+                <li><span>Скорость</span><strong>55 км/ч</strong></li>
+                <li><span>Вес</span><strong>31 кг</strong></li>
+              </ul>
+              <div class="card__footer">
+                <span class="price">74 950 ₽</span>
+                <a class="btn btn--dark" href="#quiz-section" data-model="pro">Подобрать</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quiz-section">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Какой электротранспорт тебе подходит?</h2>
+          <p class="section__subtitle">
+            Ответь на 4 вопроса — мы подберём модель под твой бюджет и сценарий.
+          </p>
+        </div>
+
+        <form class="quiz" id="quizForm" novalidate>
+          <fieldset class="q">
+            <legend>1. Как далеко твои ежедневные поездки?</legend>
+            <label>
+              <input type="radio" name="distance" value="lite" required>
+              <span>До 5 км — короткие городские маршруты</span>
+            </label>
+            <label>
+              <input type="radio" name="distance" value="city" required>
+              <span>5–15 км — ежедневные поездки по городу</span>
+            </label>
+            <label>
+              <input type="radio" name="distance" value="pro" required>
+              <span>Больше 15 км — длинные маршруты или курьерская работа</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>2. Что для тебя важнее всего?</legend>
+            <label>
+              <input type="radio" name="priority" value="lite" required>
+              <span>Минимальная цена и лёгкий вес</span>
+            </label>
+            <label>
+              <input type="radio" name="priority" value="city" required>
+              <span>Баланс цены и характеристик</span>
+            </label>
+            <label>
+              <input type="radio" name="priority" value="pro" required>
+              <span>Мощность, скорость и запас хода</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>3. Где будешь хранить транспорт?</legend>
+            <label>
+              <input type="radio" name="storage" value="lite" required>
+              <span>В квартире или общежитии — нужен компактный и лёгкий</span>
+            </label>
+            <label>
+              <input type="radio" name="storage" value="city" required>
+              <span>На балконе или в коридоре — допустим средний вес</span>
+            </label>
+            <label>
+              <input type="radio" name="storage" value="pro" required>
+              <span>В гараже или на парковке — место есть</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>4. Какой у тебя бюджет?</legend>
+            <label>
+              <input type="radio" name="budget" value="lite" required>
+              <span>До 50 000 ₽</span>
+            </label>
+            <label>
+              <input type="radio" name="budget" value="city" required>
+              <span>50 000 – 70 000 ₽</span>
+            </label>
+            <label>
+              <input type="radio" name="budget" value="pro" required>
+              <span>70 000 – 100 000 ₽</span>
+            </label>
+            <label>
+              <input type="radio" name="budget" value="pro" required>
+              <span>Более 100 000 ₽</span>
+            </label>
+          </fieldset>
+
+          <div class="quiz__actions">
+            <button class="btn btn--dark" type="submit">Показать результат</button>
+            <button class="btn btn--outline" type="reset" id="quizReset">Сбросить</button>
+          </div>
+
+          <p class="quiz__hint">
+            * Тест носит рекомендательный характер. Цены и наличие уточняйте у продавцов.
+          </p>
+
+          <div class="result" id="quizResult" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="#hero" style="margin-bottom:.8rem;">
+            <span class="logo__mark" aria-hidden="true">🛴</span>
+            EcoScoot
+          </a>
+          <p class="footer__text">
+            Популярные электросамокаты и электроскутеры с актуальными ценами в России.
+          </p>
+        </div>
+
+        <div>
+          <ul class="footer__list">
+            <li><a href="#benefits">Преимущества</a></li>
+            <li><a href="#catalog">Каталог моделей</a></li>
+            <li><a href="#quiz-section">Мини-тест</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var MODELS = {
+        lite: {
+          emoji: '🛴',
+          name: 'бюджетный электросамокат',
+          price: 'от 41 462 ₽',
+          text: 'Тебе подойдёт лёгкая и недорогая модель: например, Xiaomi Electric Scooter 6 Lite за 41 462 ₽. ' +
+                '500 Вт, 25 км запаса хода и 10″ колёса — достаточно для коротких городских поездок.'
+        },
+        city: {
+          emoji: '⚡',
+          name: 'универсальный электросамокат',
+          price: '50 000 – 70 000 ₽',
+          text: 'Твой вариант — модель среднего класса: Xiaomi Electric Scooter 5 (54 990 ₽) или Xiaomi 6 (50 102 ₽). ' +
+                'Запас хода 45–60 км, баланс веса и комфорта.'
+        },
+        pro: {
+          emoji: '🚀',
+          name: 'мощный электроскутер или самокат',
+          price: 'от 50 900 ₽',
+          text: 'Тебе нужна мощность и дальность: Kugoo EC 03 (50 900 ₽), Yadea G5 (64 790 ₽), ' +
+                'Kugoo U5 (88 900 ₽) или Liming U2 PRO 45AH (97 990 ₽) с запасом хода до 120 км.'
+        }
+      };
+
+      var form      = document.getElementById('quizForm');
+      var result    = document.getElementById('quizResult');
+      var navToggle = document.getElementById('navToggle');
+      var siteNav   = document.getElementById('siteNav');
+
+      function setMenuState(isOpen) {
+        siteNav.classList.toggle('is-open', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+        var icon = navToggle.querySelector('span');
+        if (icon) icon.textContent = isOpen ? '✕' : '☰';
+      }
+
+      navToggle.addEventListener('click', function () {
+        setMenuState(!siteNav.classList.contains('is-open'));
+      });
+
+      siteNav.addEventListener('click', function (event) {
+        if (event.target.tagName === 'A') {
+          setMenuState(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
+          setMenuState(false);
+          navToggle.focus();
+        }
+      });
+
+      document.querySelectorAll('[data-model]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var model = btn.getAttribute('data-model');
+          var radios = form.querySelectorAll('input[type="radio"][value="' + model + '"]');
+          radios.forEach(function (radio) {
+            radio.checked = true;
+          });
+          hideResult();
+        });
+      });
+
+      function hideResult() {
+        result.innerHTML = '';
+      }
+
+      function showResult(html) {
+        result.innerHTML = html;
+        result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      form.addEventListener('change', function (event) {
+        if (event.target && event.target.type === 'radio') {
+          hideResult();
+        }
+      });
+
+      form.addEventListener('reset', function () {
+        hideResult();
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        var data   = new FormData(form);
+        var scores = { lite: 0, city: 0, pro: 0 };
+
+        data.forEach(function (value) {
+          if (Object.prototype.hasOwnProperty.call(scores, value)) {
+            scores[value] += 1;
+          }
+        });
+
+        var priority = ['pro', 'city', 'lite'];
+        var winner = priority[0];
+        priority.forEach(function (key) {
+          if (scores[key] > scores[winner]) {
+            winner = key;
+          }
+        });
+
+        var model = MODELS[winner];
+        showResult(
+          '<h3>' + model.emoji + ' Тебе подойдёт ' + model.name + '</h3>' +
+          '<p>' + model.text + '</p>' +
+          '<p class="result__price">Ориентир по цене: ' + model.price + '</p>'
+        );
+      });
+    })();
+  </script>
+
+</body>
+</html>
